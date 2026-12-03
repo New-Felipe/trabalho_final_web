@@ -95,6 +95,12 @@ const createMontagem = async (req, res) => {
       montagem
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Dados da montagem inválidos."
+      });
+    }
+
     console.error("Erro ao criar montagem:", error);
 
     return res.status(500).json({
@@ -109,6 +115,15 @@ const updateMontagem = async (req, res) => {
     if (req.body.user !== undefined) {
       return res.status(400).json({
         message: "Não é permitido alterar o proprietário."
+      });
+    }
+
+    if (
+      req.body.nome === undefined &&
+      req.body.componentes === undefined
+    ) {
+      return res.status(400).json({
+        message: "Informe ao menos o nome ou os componentes para atualizar."
       });
     }
 
@@ -149,7 +164,10 @@ const updateMontagem = async (req, res) => {
       montagem
     });
   } catch (error) {
-    if (error.name === "CastError") {
+    if (
+      error.name === "CastError" ||
+      error.name === "ValidationError"
+    ) {
       return res.status(400).json({
         message: "ID ou dados da montagem inválidos."
       });
