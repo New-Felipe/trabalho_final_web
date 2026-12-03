@@ -15,6 +15,9 @@ require("./routes/taskRoutes");
 const componentRoutes =
 require("./routes/componentRoutes");
 
+const montagemRoutes =
+require("./routes/montagemRoutes");
+
 const app = express();
 
 const PORT =
@@ -68,6 +71,11 @@ taskRoutes
 app.use(
 "/api/components",
 componentRoutes
+);
+
+app.use(
+"/api/montagens",
+montagemRoutes
 );
 
 // Rota de teste
