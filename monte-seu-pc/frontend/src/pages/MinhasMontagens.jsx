@@ -367,7 +367,7 @@ export default function MinhasMontagens() {
 
                                             setErroEdicao("");
                                         }}
-                                        className="mt-4 w-full rounded-lg border border-brand/50 px-4 py-3 text-sm font-semibold text-brand transition hover:border-brand hover:bg-brand/10"
+                                        className="mt-4 w-full rounded-lg border border-brand/50 bg-transparent px-4 py-3 text-sm font-semibold text-brand transition hover:border-brand hover:bg-brand/10"
                                     >
                                         Editar montagem
                                     </button>
@@ -378,7 +378,7 @@ export default function MinhasMontagens() {
                                             setErroExclusao("");
                                             setMontagemParaExcluir(montagem);
                                         }}
-                                        className="mt-4 w-full rounded-lg border border-red-500/40 px-4 py-3 text-sm font-semibold text-red-400 transition hover:border-red-500 hover:bg-red-500/10"
+                                        className="mt-4 w-full rounded-lg border border-red-500/40 bg-transparent px-4 py-3 text-sm font-semibold text-red-400 transition hover:border-red-500 hover:bg-red-500/10"
                                     >
                                         Excluir montagem
                                     </button>
@@ -423,7 +423,7 @@ export default function MinhasMontagens() {
                                     type="button"
                                     onClick={() => setMontagemParaExcluir(null)}
                                     disabled={excluindo}
-                                    className="rounded-lg border border-line px-4 py-2 font-semibold text-white transition hover:bg-white/10"
+                                    className="rounded-lg border border-line bg-transparent px-4 py-2 font-semibold text-white transition hover:bg-white/10"
                                 >
                                     Cancelar
                                 </button>
@@ -559,7 +559,7 @@ export default function MinhasMontagens() {
                                         setErroEdicao("");
                                     }}
                                     disabled={salvandoEdicao}
-                                    className="rounded-lg border border-line px-4 py-2 font-semibold text-white transition hover:bg-white/10"
+                                    className="rounded-lg border border-line bg-transparent px-4 py-2 font-semibold text-white transition hover:bg-white/10"
                                 >
                                     Cancelar
                                 </button>

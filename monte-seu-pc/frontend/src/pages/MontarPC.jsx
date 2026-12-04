@@ -146,6 +146,14 @@ export default function MontarPC() {
             return;
         }
 
+        sessionStorage.setItem(
+            "montagemPendente",
+            JSON.stringify({
+                nome: nomeMontagem,
+                selecionados,
+            })
+        );
+
         setSalvando(true);
 
         try {
@@ -154,7 +162,10 @@ export default function MontarPC() {
                 componentes: pecasSelecionadas.map((componente) => componente._id),
             });
 
+            sessionStorage.removeItem("montagemPendente");
+
             setSucessoSalvamento("Montagem salva com sucesso!");
+
         } catch (error) {
             console.error("Erro ao salvar montagem:", error);
 
