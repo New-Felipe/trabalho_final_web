@@ -120,11 +120,72 @@ body("password")
 .withMessage("A senha é obrigatória.")
 ];
 
+
+const montagemIdValidation = [
+  param("id")
+    .isMongoId()
+    .withMessage("ID da montagem inválido.")
+];
+
+const createMontagemValidation = [
+  body("nome")
+    .isString()
+    .withMessage("O nome deve ser um texto.")
+    .trim()
+    .notEmpty()
+    .withMessage("O nome é obrigatório.")
+    .isLength({ max: 100 })
+    .withMessage("O nome deve possuir no máximo 100 caracteres."),
+
+  body("componentes")
+    .optional()
+    .isArray()
+    .withMessage("Os componentes devem ser enviados em uma lista."),
+
+  body("componentes.*")
+    .isMongoId()
+    .withMessage("ID de componente inválido."),
+
+  body("user")
+    .not()
+    .exists()
+    .withMessage("O proprietário é definido automaticamente.")
+];
+
+const updateMontagemValidation = [
+  body("nome")
+    .optional()
+    .isString()
+    .withMessage("O nome deve ser um texto.")
+    .trim()
+    .notEmpty()
+    .withMessage("O nome não pode ficar vazio.")
+    .isLength({ max: 100 })
+    .withMessage("O nome deve possuir no máximo 100 caracteres."),
+
+  body("componentes")
+    .optional()
+    .isArray()
+    .withMessage("Os componentes devem ser enviados em uma lista."),
+
+  body("componentes.*")
+    .isMongoId()
+    .withMessage("ID de componente inválido."),
+
+  body("user")
+    .not()
+    .exists()
+    .withMessage("Não é permitido alterar o proprietário.")
+];
+
 module.exports = {
-validate,
-registerValidation,
-loginValidation,
-taskIdValidation,
-createTaskValidation,
-updateTaskValidation
+  validate,
+  registerValidation,
+  loginValidation,
+  taskIdValidation,
+  createTaskValidation,
+  updateTaskValidation,
+  montagemIdValidation,
+  createMontagemValidation,
+  updateMontagemValidation
 };
