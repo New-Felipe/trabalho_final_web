@@ -40,7 +40,37 @@ const criarComponente = async () => {
 
 describe("Rotas de Montagens", () => {
   before(async () => {
-    await mongoose.connect(process.env.MONGO_URI);
+    const mongoUriTest = process.env.MONGO_URI_TEST;
+
+    if (!mongoUriTest) {
+      throw new Error(
+        "MONGO_URI_TEST não configurada. Os testes exigem um banco exclusivo."
+      );
+    }
+
+    let uriTest;
+
+    try {
+      uriTest = new URL(mongoUriTest);
+    } catch {
+      throw new Error("MONGO_URI_TEST contém uma URI inválida.");
+    }
+
+    const nomeBanco = uriTest.pathname.replace(/^\/+|\/+$/g, "");
+
+    if (nomeBanco !== "monte-seu-pc-test") {
+      throw new Error(
+        "Banco inseguro: MONGO_URI_TEST deve apontar para monte-seu-pc-test."
+      );
+    }
+
+    if (mongoUriTest === process.env.MONGO_URI) {
+      throw new Error(
+        "MONGO_URI_TEST não pode utilizar a mesma conexão do banco principal."
+      );
+    }
+
+    await mongoose.connect(mongoUriTest);
   });
 
   beforeEach(async () => {
