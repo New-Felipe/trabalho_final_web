@@ -4,6 +4,7 @@ if (
   process.env.NODE_ENV === "production" &&
   (
     !process.env.JWT_SECRET ||
+    process.env.JWT_SECRET.trim().length < 32 ||
     process.env.JWT_SECRET === "chave_secreta_para_o_jwt"
   )
 ) {
