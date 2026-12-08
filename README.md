@@ -1,88 +1,133 @@
 # Monte Seu PC — Plataforma de Montagem de Computadores
 
-Plataforma web desenvolvida como projeto acadêmico da disciplina de Desenvolvimento Web, com foco na seleção de componentes de hardware, planejamento de computadores personalizados e futura verificação de compatibilidade entre peças.
+Projeto acadêmico desenvolvido para a disciplina de **Desenvolvimento Web**, utilizando a stack **MERN (MongoDB, Express.js, React e Node.js)**.
 
-O projeto também contempla a atividade **Design e Componentização Front-end com IA**, envolvendo a utilização de ferramentas de inteligência artificial para criação de interfaces, prototipação, geração de componentes React e implementação responsiva.
+O **Monte Seu PC** é uma aplicação web para consultar componentes de hardware e criar, visualizar, editar e excluir montagens personalizadas de computadores, com autenticação de usuários e persistência dos dados no MongoDB.
+
+**Repositório:** https://github.com/New-Felipe/trabalho_final_web
 
 ## Integrantes
 
 - Heldemar Soares Braga
 - Luiz Felipe dos Santos Maciel
 
----
+## 1. Objetivo do projeto
 
-## 1. Sobre o projeto
+Desenvolver uma plataforma web que permita ao usuário planejar configurações de computadores por meio de um catálogo de componentes.
 
-O **Monte Seu PC** tem como objetivo auxiliar usuários no planejamento e na montagem de computadores personalizados.
+A aplicação integra frontend React, API REST em Node.js/Express e banco MongoDB, demonstrando conceitos de desenvolvimento full stack, autenticação, persistência, validação e segurança.
 
-A proposta é disponibilizar uma plataforma na qual o usuário possa consultar componentes, explorar categorias de hardware e, futuramente, criar configurações próprias com orientações sobre compatibilidade técnica.
+## 2. Funcionalidades implementadas
 
-O desenvolvimento é realizado de forma incremental. A etapa inicial concentra-se na construção da interface, na navegação e em um catálogo demonstrativo de componentes.
+### 2.1 Autenticação
 
-### 1.1 Funcionalidades implementadas
+- Cadastro de usuários.
+- Login com e-mail e senha.
+- Armazenamento das senhas com hash bcrypt.
+- Autenticação baseada em JSON Web Token (JWT).
+- Proteção das rotas de gerenciamento de montagens.
+- Encerramento da sessão pelo frontend.
+- Tratamento de tokens inválidos ou expirados.
 
-- Página inicial personalizada.
-- Cabeçalho responsivo com navegação.
-- Identidade visual em preto, grafite, laranja e branco.
-- Mascote original do projeto.
-- Seção de categorias de componentes.
-- Catálogo demonstrativo com sete produtos.
-- Filtros interativos por categoria.
-- Exibição de nome, marca, descrição e preço ilustrativo.
-- Contador dinâmico de produtos.
-- Navegação com React Router.
-- Componentização em React.
-- Interface adaptada para desktop e dispositivos móveis.
+### 2.2 Catálogo de componentes
 
-### 1.2 Funcionalidades planejadas
+- Listagem de componentes obtidos da API REST.
+- Consulta de dados armazenados no MongoDB.
+- Filtros por categoria.
+- Exibição de nome, marca, descrição e preço.
+- Valores formatados em reais (BRL).
+- Catálogo inicial com sete componentes demonstrativos.
+- Script de importação de componentes para o banco.
 
-- Cadastro e gerenciamento de componentes no MongoDB.
-- Montador de computadores com seleção guiada de peças.
-- Verificação técnica de compatibilidade entre componentes.
-- Identificação de possíveis limitações de desempenho.
-- Verificação de soquetes, memória, potência e dimensões físicas.
-- Salvamento de montagens.
-- Lista de favoritos.
-- Alertas personalizados de preços.
-- Comparação de ofertas de lojas.
-- Assistente virtual para dúvidas e orientações sobre hardware.
+Categorias disponíveis:
 
-**Importante:** as funcionalidades de compatibilidade automática, monitoramento de preços e assistência virtual ainda não foram implementadas. O catálogo atual utiliza dados demonstrativos, e seus preços não correspondem a ofertas reais.
+- Processadores.
+- Placas-mãe.
+- Placas de Vídeo.
+- Memória RAM.
+- Armazenamento.
+- Fontes de Alimentação.
 
----
+### 2.3 Montador de PC
 
-## 2. Tecnologias utilizadas
+- Seleção de componentes por categoria.
+- Substituição e remoção de peças selecionadas.
+- Resumo da configuração.
+- Cálculo do valor total estimado.
+- Indicador de progresso da montagem.
+- Campo para identificação da montagem.
+- Validação dos dados antes do salvamento.
+- Salvamento da configuração no MongoDB mediante autenticação.
 
-### Front-end
+### 2.4 Gerenciamento de montagens
 
-- **React 19:** construção da interface.
-- **Vite:** ambiente de desenvolvimento e compilação.
-- **JavaScript (JSX):** implementação dos componentes.
-- **React Router DOM:** navegação entre páginas.
-- **Tailwind CSS:** estilização e responsividade.
-- **Lucide React:** biblioteca de ícones.
-- **Axios:** comunicação com APIs na estrutura existente.
+- Criação de montagens.
+- Listagem das montagens do usuário autenticado.
+- Visualização dos componentes de cada montagem.
+- Edição do nome e dos componentes.
+- Exclusão com confirmação.
+- Persistência dos dados após atualizar a página.
+- Restrição de acesso às montagens pertencentes a outros usuários.
 
-### Back-end existente
+### 2.5 Recuperação de sessão
 
-O projeto aproveita a estrutura de uma aplicação MERN desenvolvida anteriormente, utilizando:
+Quando o usuário precisa se autenticar durante o processo de montagem, os dados selecionados podem ser preservados temporariamente no `sessionStorage`.
 
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JSON Web Token (JWT)
-- Bcrypt
-- Dotenv
-- CORS
+Após o login, o usuário pode retornar ao montador com os dados recuperados. Esse comportamento também foi validado em um cenário de token inválido.
 
-O backend atual pertence originalmente a um sistema de gerenciamento de tarefas. Sua adaptação para componentes, usuários, favoritos e montagens faz parte das próximas etapas do Monte Seu PC.
+Os dados temporários são removidos após o salvamento bem-sucedido.
 
----
+## 3. Funcionalidades ainda não implementadas
 
-## 3. Estrutura do projeto
+Algumas ideias fazem parte da evolução planejada do projeto, mas não devem ser confundidas com funcionalidades disponíveis nesta entrega:
 
-O repositório está organizado da seguinte forma:
+- Verificação automática de compatibilidade técnica entre todas as peças.
+- Detecção automática de gargalos de desempenho.
+- Comparação de preços em lojas externas.
+- Alertas de alteração de preços.
+- Sistema completo de favoritos.
+- Assistente virtual com inteligência artificial.
+
+As páginas de **Favoritos** e **Perfil** ainda podem apresentar conteúdo de desenvolvimento.
+
+**Importante:** os preços dos componentes são demonstrativos e não correspondem necessariamente a ofertas reais do mercado.
+
+## 4. Tecnologias utilizadas
+
+### Frontend
+
+- React 19.
+- Vite.
+- JavaScript (JSX).
+- React Router DOM.
+- Tailwind CSS.
+- Axios.
+- Lucide React.
+
+### Backend
+
+- Node.js.
+- Express.js.
+- Mongoose.
+- MongoDB.
+- JSON Web Token (JWT).
+- Bcrypt.
+- Express Validator.
+- Helmet.
+- CORS.
+- Express Mongo Sanitize.
+- Dotenv.
+
+### Ferramentas de desenvolvimento
+
+- Git e GitHub.
+- VS Code.
+- Docker e Docker Compose.
+- Google Stitch.
+- Figma.
+- v0.
+
+## 5. Estrutura do repositório
 
 ```text
 trabalho_final_web/
@@ -92,559 +137,445 @@ trabalho_final_web/
 └── monte-seu-pc/
     │
     ├── backend/
-    │   └── Estrutura da API MERN original
+    │   ├── src/
+    │   │   ├── config/
+    │   │   ├── controllers/
+    │   │   ├── middlewares/
+    │   │   ├── models/
+    │   │   ├── routes/
+    │   │   ├── app.js
+    │   │   └── server.js
+    │   │
+    │   ├── scripts/
+    │   │   └── importComponents.js
+    │   │
+    │   ├── .env.example
+    │   ├── docker-compose.yml
+    │   └── package.json
     │
     ├── frontend/
     │   ├── public/
     │   │   └── images/
-    │   │       ├── favicon.png
-    │   │       ├── mascote.png
-    │   │       └── mascote-assistente.png
     │   │
     │   ├── src/
     │   │   ├── components/
-    │   │   │   ├── Header.jsx
-    │   │   │   ├── HeroSection.jsx
-    │   │   │   └── CategoriesSection.jsx
-    │   │   │
     │   │   ├── data/
     │   │   │   └── componentes.json
-    │   │   │
     │   │   ├── pages/
-    │   │   │   ├── Home.jsx
-    │   │   │   └── Componentes.jsx
-    │   │   │
+    │   │   ├── services/
+    │   │   │   └── api.js
     │   │   ├── App.jsx
     │   │   └── index.css
     │   │
-    │   ├── index.html
-    │   ├── package.json
-    │   └── vite.config.js
+    │   ├── .env.example
+    │   └── package.json
     │
     └── docs/
-        ├── README-gerenciador-tarefas.md
-        └── screenshots/
-            ├── home-desktop.PNG
-            ├── home-mobile.PNG
-            ├── componentes-desktop.PNG
-            ├── componentes-mobile.PNG
-            ├── stitch-design.PNG
-            ├── figma-design.PNG
-            ├── Figma-Resolucao.PNG
-            └── v0-componentes.PNG
+        ├── screenshots/
+        └── README-gerenciador-tarefas.md
 ```
 
-A estrutura acima destaca os principais arquivos da nova interface. O projeto também preserva componentes e páginas do sistema MERN original durante a migração.
+O projeto preserva alguns arquivos da aplicação MERN utilizada como base inicial de desenvolvimento. O foco desta entrega é o sistema **Monte Seu PC**.
 
----
+## 6. Pré-requisitos
 
-## 4. Design e Componentização Front-end com IA
+Para executar a aplicação localmente, são necessários:
 
-A criação da interface do Monte Seu PC envolveu um processo de experimentação, prototipação e integração de código gerado com auxílio de inteligência artificial.
+- Git.
+- Node.js e npm compatíveis com a versão do Vite utilizada.
+- Docker Desktop com Docker Compose, ou uma instância acessível do MongoDB.
+- Navegador atualizado.
+- Editor de texto para configurar os arquivos de ambiente.
 
-O desenvolvimento seguiu o fluxo:
+Os exemplos abaixo utilizam **Windows PowerShell**. No Linux ou macOS, utilize `npm` em vez de `npm.cmd` e `cp` em vez de `Copy-Item`.
 
-**Google Stitch → Figma → v0 → React + Vite**
+O Docker deve estar iniciado antes de executar os comandos relacionados ao MongoDB.
 
-As ferramentas foram utilizadas como apoio à criação visual e à implementação, com revisão e adaptações posteriores no código.
+## 7. Instalação e configuração do zero
 
-### 4.1 Google Stitch
+### 7.1 Clonar o repositório
 
-O Google Stitch foi utilizado para explorar propostas visuais para o sistema.
+Abra um terminal e execute:
 
-As principais telas trabalhadas foram:
-
-1. Página inicial.
-2. Montador de computadores.
-3. Página de favoritos.
-
-Foi adotada uma identidade visual com:
-
-- Fundo preto e grafite.
-- Laranja como cor de destaque.
-- Textos em branco e cinza.
-- Botões de ação em laranja.
-- Elementos visuais relacionados a hardware.
-- Mascote robótico como parte da identidade do projeto.
-
-**Registro dos prompts:** não foi possível recuperar os textos originais enviados ao Stitch. O processo de criação está documentado por capturas de tela, sem atribuição de comandos que não puderam ser confirmados.
-
-### 4.2 Figma
-
-As interfaces criadas durante a etapa de design foram organizadas em frames no Figma.
-
-Os principais frames trabalhados foram:
-
-- `01 - Página Inicial`
-- `02 - Montar PC`
-- `03 - Favoritos`
-- `04 - Resolver incompatibilidade`
-
-A ferramenta permitiu observar a organização das telas, a hierarquia visual e diferentes estados do fluxo de montagem.
-
-#### Uso do agente de IA no Figma
-
-Durante o processo, foi utilizado um agente de IA para examinar as telas e identificar uma lacuna importante no fluxo da aplicação.
-
-**Prompt original registrado:**
-
-> Leia o arquivo: telas, fluxos, estados. Encontre a lacuna mais importante e crie o design para ela. Informe o que você fez e por quê, e pergunte se eu quero abordar outra lacuna.
-
-**Resultado obtido:**
-
-O agente propôs uma tela de resolução de incompatibilidade entre componentes.
-
-O cenário representado envolve uma situação em que a placa de vídeo selecionada possui dimensões superiores ao espaço disponível no gabinete.
-
-Essa tela contribuiu para ampliar a proposta do projeto, demonstrando como o sistema poderá orientar o usuário diante de configurações incompatíveis.
-
-**Observação:** a tela de resolução de incompatibilidade faz parte do protótipo visual no Figma e ainda não foi implementada como funcionalidade no React.
-
-### 4.3 v0
-
-A ferramenta v0 foi utilizada para auxiliar na geração dos componentes iniciais da página principal.
-
-Foram solicitados dois componentes reutilizáveis:
-
-- `Header.jsx`
-- `HeroSection.jsx`
-
-O objetivo era transformar uma referência visual exportada do Figma em código JSX compatível com o projeto React existente, sem substituir sua estrutura.
-
-#### Prompt original enviado à v0
-
-> Estou anexando a imagem da página inicial do Monte Seu PC exportada do Figma e a imagem original do mascote.
->
-> Utilize essas imagens como referência visual. Não é necessário acessar novamente o link do Figma.
->
-> IMPORTANTE: Já tenho um projeto React 19 com Vite, React Router e Axios funcionando. Não crie outro projeto Vite e não substitua meus arquivos existentes.
->
-> Gere apenas os componentes reutilizáveis Header.jsx e HeroSection.jsx, utilizando JavaScript JSX e Tailwind CSS, compatíveis com React + Vite. Não utilize Next.js ou TypeScript.
->
-> Reproduza o layout, as cores preto/grafite/laranja, os textos e os espaçamentos da referência. Utilize a imagem original do mascote, sem criar outra. Crie navegação compatível com React Router, com links para Início, Montar PC, Componentes, Favoritos e Minhas Montagens.
->
-> Mostre o código completo de cada componente e os estilos e dependências necessários para integrá-los ao meu projeto existente. Explique como cada componente funciona. Não altere o backend, autenticação ou banco de dados.
-
-#### Resultado da v0
-
-A ferramenta produziu versões iniciais dos componentes `Header.jsx` e `HeroSection.jsx`, utilizando:
-
-- JSX
-- Tailwind CSS
-- React Router
-- Lucide React
-- Props
-- useState
-- Renderização dinâmica
-
-A resposta da ferramenta também identificou dependências e orientações de integração ao projeto existente.
-
-#### Adaptações realizadas após a geração
-
-O código produzido foi revisado antes e durante sua integração ao sistema.
-
-Entre as adaptações realizadas estão:
-
-- Integração do mascote original.
-- Ajustes na navegação com React Router.
-- Correção da apresentação do menu mobile.
-- Ajustes nos pontos de quebra responsivos.
-- Configuração das cores no Tailwind CSS.
-- Remoção de controles sem funcionalidades implementadas.
-- Revisão dos textos sobre compatibilidade e desempenho.
-- Substituição de afirmações técnicas excessivamente absolutas por descrições mais adequadas.
-- Utilização do favicon personalizado no cabeçalho.
-- Integração dos componentes à página inicial.
-
-O processo demonstra que a IA foi utilizada como apoio ao desenvolvimento, enquanto a implementação final passou por revisão, testes e modificações.
-
----
-
-## 5. Componentização em React
-
-A aplicação foi organizada em componentes para separar responsabilidades, facilitar a reutilização e tornar o código mais legível.
-
-| Componente | Responsabilidade |
-|---|---|
-| `Header` | Navegação principal, identidade visual e menu responsivo. |
-| `HeroSection` | Apresentação do projeto, mascote e botões principais. |
-| `CategoriesSection` | Exibição das categorias de hardware. |
-| `ProdutoCard` | Exibição individual dos produtos do catálogo. |
-| `FloatingChip` | Etiquetas visuais informativas na seção principal. |
-| `MascotSlot` | Exibição da imagem do mascote e tratamento de falha no carregamento. |
-
-O componente `ProdutoCard` foi definido na implementação da página `Componentes.jsx` para organizar a exibição dos dados de cada produto.
-
-### 5.1 Props
-
-As propriedades permitem transmitir informações aos componentes.
-
-Exemplos:
-
-- Dados de cada produto transmitidos ao `ProdutoCard`.
-- Caminho e descrição do mascote transmitidos à `HeroSection`.
-- Título e subtítulo utilizados nas etiquetas visuais.
-
-### 5.2 useState
-
-O hook `useState` é utilizado para controlar informações que mudam durante a interação com a interface.
-
-Exemplos:
-
-- Abertura e fechamento do menu mobile.
-- Categoria selecionada no catálogo.
-- Controle de falha no carregamento da imagem do mascote.
-
-### 5.3 map() e key
-
-O método `.map()` permite gerar elementos a partir de arrays de dados.
-
-Sua utilização ocorre na apresentação:
-
-- Dos links de navegação.
-- Das categorias de componentes.
-- Dos benefícios da página inicial.
-- Dos cartões de produtos.
-
-A propriedade `key` é utilizada para identificar os elementos renderizados nas listas.
-
-### 5.4 filter()
-
-O método `.filter()` permite selecionar produtos conforme a categoria ativa.
-
-Quando o usuário escolhe uma categoria, o catálogo exibe apenas os componentes pertencentes àquela seleção.
-
-### 5.5 Renderização condicional
-
-A aplicação utiliza condições para apresentar diferentes estados, como:
-
-- Menu mobile aberto ou fechado.
-- Produtos encontrados ou catálogo vazio.
-- Login ou acesso ao perfil, conforme a propriedade de autenticação visual.
-- Imagem do mascote ou conteúdo alternativo em caso de falha.
-
----
-
-## 6. Catálogo demonstrativo de componentes
-
-A página de componentes utiliza dados mockados armazenados em:
-
-`monte-seu-pc/frontend/src/data/componentes.json`
-
-O catálogo contém sete produtos demonstrativos:
-
-| Produto | Categoria |
-|---|---|
-| AMD Ryzen 5 7600 | Processadores |
-| Intel Core i5-14400F | Processadores |
-| ASUS PRIME B650M-A II | Placas-mãe |
-| GeForce RTX 4060 8GB | Placas de Vídeo |
-| Kingston Fury Beast 16GB DDR5 | Memória RAM |
-| Kingston NV3 1TB NVMe | Armazenamento |
-| Corsair CX650 650W | Fontes de Alimentação |
-
-Cada registro apresenta:
-
-- ID
-- Nome
-- Categoria
-- Marca
-- Preço ilustrativo
-- Descrição
-
-### Funcionalidades do catálogo
-
-O usuário pode:
-
-1. Visualizar todos os produtos.
-2. Selecionar uma categoria.
-3. Consultar os produtos filtrados.
-4. Visualizar a quantidade de resultados.
-5. Consultar informações básicas de cada peça.
-
-Os valores são formatados em reais (BRL).
-
-**Aviso:** os preços apresentados são fictícios e utilizados exclusivamente como dados demonstrativos. Não representam anúncios, disponibilidade ou ofertas em tempo real.
-
----
-
-## 7. Responsividade
-
-A interface foi desenvolvida utilizando recursos responsivos do Tailwind CSS.
-
-Os testes visuais foram realizados no navegador, tanto em desktop quanto em uma visualização mobile com largura aproximada de 390–400 px.
-
-### Comportamentos implementados
-
-- Adaptação do cabeçalho para telas menores.
-- Navegação mobile com menu hambúrguer.
-- Reorganização dos botões da página inicial.
-- Ajuste da seção do mascote para diferentes larguras.
-- Distribuição responsiva das categorias.
-- Reorganização dos filtros do catálogo.
-- Exibição dos produtos em grade no desktop e em coluna no celular.
-
-As capturas de tela utilizadas para registrar os testes estão disponíveis na documentação.
-
----
-
-## 8. Capturas de tela
-
-As imagens abaixo apresentam o resultado da implementação e as etapas de criação visual com auxílio de inteligência artificial.
-
-### 8.1 Página inicial — Desktop
-
-![Página inicial do Monte Seu PC em desktop](monte-seu-pc/docs/screenshots/home-desktop.PNG)
-
-### 8.2 Página inicial — Mobile
-
-![Página inicial do Monte Seu PC em dispositivo móvel](monte-seu-pc/docs/screenshots/home-mobile.PNG)
-
-### 8.3 Catálogo de componentes — Desktop
-
-![Catálogo de componentes na versão desktop](monte-seu-pc/docs/screenshots/componentes-desktop.PNG)
-
-### 8.4 Catálogo de componentes — Mobile
-
-![Catálogo de componentes na versão mobile](monte-seu-pc/docs/screenshots/componentes-mobile.PNG)
-
----
-
-## 9. Evidências das ferramentas de IA
-
-### 9.1 Google Stitch
-
-Captura das interfaces propostas durante a etapa inicial de design.
-
-![Design do Monte Seu PC no Google Stitch](monte-seu-pc/docs/screenshots/stitch-design.PNG)
-
-### 9.2 Figma — Organização das interfaces
-
-Captura dos frames organizados no Figma.
-
-![Interfaces organizadas no Figma](monte-seu-pc/docs/screenshots/figma-design.PNG)
-
-### 9.3 Figma — Resolução de incompatibilidade
-
-Captura da tela adicional proposta pelo agente de IA para representar a resolução de um problema de compatibilidade entre componentes.
-
-![Tela de resolução de incompatibilidade proposta no Figma](monte-seu-pc/docs/screenshots/Figma-Resolucao.PNG)
-
-Essa tela demonstra a exploração de estados de erro e orientação ao usuário durante o planejamento de uma montagem.
-
-### 9.4 v0 — Geração de componentes
-
-Captura da utilização da v0 para gerar os componentes iniciais da página principal.
-
-![Componentes React gerados com auxílio da v0](monte-seu-pc/docs/screenshots/v0-componentes.PNG)
-
----
-
-## 10. Como executar o projeto
-
-### 10.1 Pré-requisitos
-
-Para executar o frontend, é necessário possuir:
-
-- Node.js
-- npm
-- Git, caso seja necessário clonar o repositório
-
-### 10.2 Clonar o repositório
-
-```bash
+```powershell
 git clone https://github.com/New-Felipe/trabalho_final_web.git
-```
-
-Acesse a pasta do repositório:
-
-```bash
 cd trabalho_final_web
 ```
 
-Como o desenvolvimento do Monte Seu PC está na branch específica do projeto, selecione:
+A implementação final está na branch principal `main`, que é a branch padrão do repositório.
 
-```bash
-git switch feat/monte-seu-pc
-```
-
-### 10.3 Acessar o frontend
-
-```bash
-cd monte-seu-pc/frontend
-```
-
-### 10.4 Instalar as dependências
-
-```bash
-npm install
-```
-
-No PowerShell do Windows, também pode ser utilizado:
-
-```powershell
-npm.cmd install
-```
-
-### 10.5 Executar o servidor de desenvolvimento
-
-```bash
-npm run dev
-```
-
-No PowerShell:
-
-```powershell
-npm.cmd run dev
-```
-
-O Vite informará um endereço local, normalmente:
-
-`http://localhost:5173/`
-
-### 10.6 Acessar as páginas
-
-Página inicial:
-
-`http://localhost:5173/`
-
-Catálogo de componentes:
-
-`http://localhost:5173/componentes`
-
-As páginas de montagem, favoritos e montagens salvas ainda possuem conteúdo provisório.
-
-### 10.7 Compilar para produção
-
-```bash
-npm run build
-```
-
-No PowerShell:
-
-```powershell
-npm.cmd run build
-```
-
-A página inicial e o catálogo demonstrativo podem ser visualizados sem iniciar o backend ou conectar o MongoDB.
-
----
-
-### 10.8 Importar os componentes demonstrativos para o MongoDB
-
-O backend possui uma rotina para importar os sete componentes
-demonstrativos do arquivo:
-
-`monte-seu-pc/frontend/src/data/componentes.json`
-
-A importação utiliza o modelo Mongoose `Component` e armazena
-os produtos no MongoDB.
-
-#### Pré-requisitos
-
-- Node.js e npm instalados.
-- Dependências do backend instaladas.
-- Docker e MongoDB configurados.
-- Arquivo `monte-seu-pc/backend/.env` com `MONGO_URI`
-  apontando para o banco correto.
-
-O arquivo `.env` contém configurações locais e não deve
-ser enviado ao repositório.
-
-#### Executar a importação
-
-Acesse a pasta do backend:
+### 7.2 Instalar as dependências do backend
 
 ```powershell
 cd monte-seu-pc/backend
+npm.cmd ci
 ```
 
-Inicie o MongoDB:
+### 7.3 Configurar o ambiente do backend
+
+Crie o arquivo `.env` a partir do exemplo:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Abra o novo arquivo `.env` e configure as variáveis:
+
+```dotenv
+PORT=5000
+
+MONGO_PORT=27017
+MONGO_URI=mongodb://127.0.0.1:27017/monte-seu-pc
+MONGO_URI_TEST=mongodb://127.0.0.1:27017/monte-seu-pc-test
+
+JWT_SECRET=
+
+CLIENT_URL=http://localhost:5173
+```
+
+**Atenção:** o campo `JWT_SECRET` precisa receber uma chave forte e aleatória.
+
+Para gerar uma chave, execute:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Copie o resultado para o valor de `JWT_SECRET` no arquivo `.env`.
+
+Exemplo de preenchimento:
+
+```dotenv
+JWT_SECRET=COLE_AQUI_A_CHAVE_ALEATORIA_GERADA
+```
+
+Substitua o texto ilustrativo pela chave realmente gerada. Não utilize o texto de exemplo como chave.
+
+**Nunca envie o arquivo `.env`, credenciais ou chaves JWT para o GitHub.**
+
+### 7.4 Iniciar o MongoDB
+
+Ainda na pasta `monte-seu-pc/backend`, execute:
 
 ```powershell
 docker compose up -d
 ```
 
-Execute a importação:
+O Docker Compose utilizará a imagem `mongo:8.0`, com persistência de dados em um volume Docker.
+
+Para conferir o estado do contêiner:
+
+```powershell
+docker compose ps
+```
+
+**Caso a porta 27017 esteja ocupada**, altere as seguintes variáveis no `.env`:
+
+```dotenv
+MONGO_PORT=27018
+MONGO_URI=mongodb://127.0.0.1:27018/monte-seu-pc
+MONGO_URI_TEST=mongodb://127.0.0.1:27018/monte-seu-pc-test
+```
+
+Depois inicie o MongoDB com o Docker Compose.
+
+A porta configurada em `MONGO_PORT` deve corresponder à porta utilizada nas strings de conexão.
+
+Caso utilize uma instância MongoDB já existente, configure `MONGO_URI` para apontar para essa instância.
+
+### 7.5 Importar os componentes iniciais
+
+Com o MongoDB funcionando, execute:
 
 ```powershell
 npm.cmd run import:components
 ```
 
-A rotina valida os componentes antes de cadastrá-los.
+O script utiliza o catálogo localizado em:
 
-Para identificar produtos existentes, utiliza a combinação
-de nome, marca e categoria. Quando encontra um registro
-correspondente, preserva seus dados.
+`monte-seu-pc/frontend/src/data/componentes.json`
 
-O comando pode ser executado novamente sem duplicar
-os sete produtos demonstrativos já cadastrados.
+Ele valida os componentes e importa os dados para o MongoDB.
 
-#### Consultar os componentes importados
+O processo de importação utiliza operações de atualização com inserção quando necessário, evitando duplicar os registros demonstrativos que já existam com a mesma identificação de nome, marca e categoria.
 
-Com o backend em execução, acesse:
+### 7.6 Iniciar o backend
 
-`http://localhost:5000/api/components`
+Ainda na pasta `backend`, execute:
 
-O endpoint retorna os componentes armazenados no MongoDB.
+```powershell
+npm.cmd run dev
+```
 
-**Observação:** os preços são demonstrativos e não
-representam ofertas reais de lojas.
+O servidor deverá iniciar na porta `5000`, desde que ela esteja disponível.
 
-## 11. Situação atual do desenvolvimento
+Para verificar o funcionamento, abra:
 
-### Implementado
+http://localhost:5000/api/health
 
-- Interface inicial do Monte Seu PC.
-- Componentização React.
-- Navegação entre páginas.
-- Layout responsivo.
-- Catálogo com sete produtos mockados.
-- Filtros por categoria.
-- Identidade visual e mascote.
-- Documentação do processo de design assistido por IA.
+Resposta esperada:
 
-### Em desenvolvimento
+```json
+{
+  "message": "API funcionando."
+}
+```
 
-- Modelagem de componentes no banco de dados.
-- API específica do Monte Seu PC.
-- Cadastro e gerenciamento de peças.
-- Montador de computadores.
-- Regras técnicas de compatibilidade.
-- Favoritos e montagens salvas.
-- Integrações com preços e ofertas.
-- Assistente virtual.
+Para consultar os componentes importados:
 
-A atividade de interfaces representa a etapa inicial da evolução do projeto. A implementação completa das funcionalidades previstas será realizada posteriormente.
+http://localhost:5000/api/components
+
+O endpoint deve retornar uma lista de componentes cadastrados no MongoDB.
+
+Mantenha o terminal do backend aberto.
+
+### 7.7 Instalar as dependências do frontend
+
+Abra outro terminal na raiz do repositório e execute:
+
+```powershell
+cd monte-seu-pc/frontend
+npm.cmd ci
+```
+
+### 7.8 Configurar o ambiente do frontend
+
+Crie o arquivo `.env`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Confira se o conteúdo está assim:
+
+```dotenv
+VITE_API_URL=http://localhost:5000/api
+```
+
+Essa variável identifica o endereço da API consumida pelo frontend.
+
+### 7.9 Iniciar o frontend
+
+Ainda na pasta `frontend`, execute:
+
+```powershell
+npm.cmd run dev -- --port 5173 --strictPort
+```
+
+Abra no navegador:
+
+http://localhost:5173
+
+A opção `--strictPort` mantém a aplicação na porta configurada, evitando que o Vite escolha automaticamente outra porta.
+
+**Importante sobre CORS:** se for necessário executar o frontend em outra porta, por exemplo `5174`, atualize a variável `CLIENT_URL` do backend para:
+
+```dotenv
+CLIENT_URL=http://localhost:5174
+```
+
+Depois reinicie o backend e inicie o frontend na porta correspondente.
+
+O endereço do frontend precisa coincidir com a origem autorizada pelo backend.
+
+## 8. Páginas da aplicação
+
+Com a aplicação em execução na porta `5173`:
+
+| Página | Endereço | Descrição |
+|---|---|---|
+| Início | `/` | Apresentação do projeto e navegação |
+| Componentes | `/componentes` | Catálogo e filtros por categoria |
+| Montar PC | `/montar-pc` | Seleção de peças e salvamento |
+| Cadastro | `/register` | Criação de conta |
+| Login | `/login` | Autenticação do usuário |
+| Minhas Montagens | `/minhas-montagens` | Listagem, edição e exclusão de montagens |
+
+A página **Minhas Montagens** exige autenticação.
+
+## 9. API REST
+
+A API utiliza o endereço-base:
+
+`http://localhost:5000/api`
+
+### Autenticação
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/auth/register` | Cadastrar usuário |
+| POST | `/auth/login` | Autenticar usuário e obter JWT |
+
+### Componentes
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/components` | Listar componentes cadastrados |
+
+### Montagens
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/montagens` | Listar montagens do usuário |
+| GET | `/montagens/:id` | Consultar montagem por ID |
+| POST | `/montagens` | Criar montagem |
+| PUT | `/montagens/:id` | Atualizar montagem |
+| DELETE | `/montagens/:id` | Excluir montagem |
+
+As rotas de montagens exigem um token JWT válido no cabeçalho:
+
+```http
+Authorization: Bearer SEU_TOKEN_JWT
+```
+
+Exemplo de corpo para criar uma montagem:
+
+```json
+{
+  "nome": "Meu PC Gamer",
+  "componentes": [
+    "ID_DE_UM_COMPONENTE",
+    "ID_DE_OUTRO_COMPONENTE"
+  ]
+}
+```
+
+Os IDs devem corresponder a componentes existentes no MongoDB.
+
+O backend associa a montagem ao usuário autenticado e impede que um usuário consulte, altere ou exclua montagens pertencentes a outro usuário.
+
+## 10. Roteiro de teste funcional
+
+Para verificar o funcionamento da aplicação de ponta a ponta:
+
+1. Acesse `/register` e cadastre um usuário.
+2. Acesse `/login` e autentique-se com as credenciais cadastradas.
+3. Abra `/componentes` e confira o catálogo obtido da API.
+4. Teste os filtros de categorias.
+5. Acesse `/montar-pc`.
+6. Selecione um ou mais componentes.
+7. Informe um nome e salve a montagem.
+8. Acesse `/minhas-montagens`.
+9. Confirme que a montagem foi listada.
+10. Expanda os detalhes e confira os componentes.
+11. Edite o nome ou os componentes e salve.
+12. Atualize a página para verificar a persistência.
+13. Exclua a montagem utilizando a confirmação.
+14. Atualize novamente a página e confira a exclusão.
+15. Encerre a sessão e tente acessar `/minhas-montagens` sem autenticação.
+
+O comportamento esperado no último passo é o redirecionamento para `/login`.
+
+O sistema também foi testado com token inválido para verificar o tratamento da sessão e a recuperação dos dados de uma montagem ainda não salva.
+
+## 11. Testes automatizados e qualidade
+
+### Backend
+
+Na pasta `monte-seu-pc/backend`, com o MongoDB de testes acessível:
+
+```powershell
+npm.cmd test
+```
+
+Na validação da entrega, a suíte do backend apresentou:
+
+**34 testes aprovados, 0 falhas e 0 cancelamentos.**
+
+Os testes cobrem modelos, componentes, autenticação exigida nas rotas de montagens, isolamento de dados entre usuários, operações CRUD e tratamento de erros.
+
+Também incluem verificações relacionadas à segurança de `JWT_SECRET` em produção.
+
+**Atenção:** os testes de integração utilizam o banco configurado em `MONGO_URI_TEST` e podem limpar suas coleções. Utilize sempre um banco separado do banco de desenvolvimento. Nunca configure `MONGO_URI_TEST` com a mesma base de dados de `MONGO_URI`.
+
+### Frontend
+
+Na pasta `monte-seu-pc/frontend`, execute:
+
+```powershell
+npm.cmd run lint
+npm.cmd run build
+```
+
+Durante as validações realizadas, o frontend apresentou build concluído com sucesso e lint sem erros, permanecendo dois avisos preexistentes em componentes legados do gerenciador de tarefas.
+
+## 12. Segurança
+
+O projeto utiliza medidas básicas de proteção, incluindo:
+
+- Hash das senhas com bcrypt.
+- Autenticação JWT.
+- Middleware de autorização nas rotas de montagens.
+- Verificação de propriedade dos registros.
+- Validação de dados de entrada.
+- Sanitização de entradas relacionadas ao MongoDB.
+- Configuração de CORS.
+- Cabeçalhos de segurança com Helmet.
+- Limite de 10 KB no parser JSON.
+- Tratamento global de erros HTTP.
+- Respostas genéricas para erros internos.
+- Proteção dos arquivos `.env` por regras do Git.
+- Restrição da configuração JWT em ambiente de produção.
+
+O backend bloqueia a inicialização em produção quando a chave JWT está ausente, corresponde à antiga chave de exemplo ou contém menos de 32 caracteres úteis.
+
+O requisito de comprimento é uma proteção mínima e não substitui a geração de uma chave criptograficamente aleatória.
+
+## 13. Interface e uso de inteligência artificial
+
+A interface foi desenvolvida com o auxílio de ferramentas de prototipação e geração de código, com integração e adaptação ao projeto React existente.
+
+O processo utilizado foi:
+
+**Google Stitch → Figma → v0 → React + Vite**
+
+### Google Stitch
+
+Utilizado para explorar as propostas visuais da aplicação, incluindo a página inicial, o montador e a proposta de favoritos.
+
+[Evidência do Google Stitch](monte-seu-pc/docs/screenshots/stitch-design.PNG)
+
+### Figma
+
+Utilizado para organizar os frames, estudar a navegação e representar diferentes estados de interação.
+
+Também foi criada uma proposta visual para resolução de incompatibilidade entre componentes, mantida como protótipo, sem implementação funcional nesta entrega.
+
+[Evidência do Figma](monte-seu-pc/docs/screenshots/figma-design.PNG)
+
+[Protótipo de resolução de incompatibilidade](monte-seu-pc/docs/screenshots/Figma-Resolucao.PNG)
+
+### v0
+
+Utilizada como apoio na geração de versões iniciais de componentes React, posteriormente revisados e adaptados à estrutura existente.
+
+[Evidência da v0](monte-seu-pc/docs/screenshots/v0-componentes.PNG)
+
+O processo de desenvolvimento também incluiu ajustes manuais, integração com a API, implementação de estados de interface, formulários, autenticação e testes.
+
+## 14. Capturas de tela
+
+Registros visuais do desenvolvimento da aplicação:
+
+| Interface | Desktop | Mobile |
+|---|---|---|
+| Página inicial | [Visualizar](monte-seu-pc/docs/screenshots/home-desktop.PNG) | [Visualizar](monte-seu-pc/docs/screenshots/home-mobile.PNG) |
+| Catálogo de componentes | [Visualizar](monte-seu-pc/docs/screenshots/componentes-desktop.PNG) | [Visualizar](monte-seu-pc/docs/screenshots/componentes-mobile.PNG) |
+
+As capturas registram etapas do desenvolvimento visual. Algumas telas podem ter recebido ajustes posteriores.
+
+## 15. Considerações finais
+
+O **Monte Seu PC** demonstra a integração de uma aplicação MERN por meio de um sistema de consulta e gerenciamento de configurações de computadores.
+
+A entrega contempla frontend React integrado a uma API REST, banco MongoDB, autenticação, validações, proteção de rotas e operações CRUD de montagens.
+
+O desenvolvimento foi organizado com Git e GitHub, utilizando branches, Pull Requests, revisões de código e testes.
+
+O sistema foi construído para execução local e avaliação acadêmica. Funcionalidades mais avançadas de compatibilidade técnica, comparação de preços e assistência virtual permanecem como possibilidades de evolução futura.
 
 ---
 
-## 12. Histórico do projeto
+**Projeto acadêmico — Desenvolvimento Web | 2026**
 
-O repositório foi utilizado inicialmente para o desenvolvimento de um **Gerenciador de Tarefas MERN**, que incluía:
-
-- Cadastro de usuários.
-- Login e autenticação JWT.
-- Gerenciamento de tarefas.
-- Operações CRUD.
-- Persistência com MongoDB.
-
-A documentação dessa aplicação foi preservada no arquivo:
-
-`monte-seu-pc/docs/README-gerenciador-tarefas.md`
-
-O Monte Seu PC está sendo desenvolvido a partir da estrutura existente, com novas páginas, componentes e funcionalidades relacionadas ao domínio de hardware.
-
----
-
-## 13. Repositório
-
-**GitHub:** https://github.com/New-Felipe/trabalho_final_web
-
-**Branch de desenvolvimento:** `feat/monte-seu-pc`
-
-**Projeto:** Monte Seu PC — Plataforma de Montagem de Computadores
-
-**Disciplina:** Desenvolvimento Web
-
-**Atividade:** Design e Componentização Front-end com IA
+**Repositório:** https://github.com/New-Felipe/trabalho_final_web
