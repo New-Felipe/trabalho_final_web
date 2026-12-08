@@ -7,6 +7,7 @@ const authRoutes = require("./routes/authRoutes");
 const taskRoutes = require("./routes/taskRoutes");
 const componentRoutes = require("./routes/componentRoutes");
 const montagemRoutes = require("./routes/montagemRoutes");
+const errorMiddleware = require("./middlewares/errorMiddleware");
 
 const app = express();
 
@@ -54,5 +55,8 @@ app.use((req, res) => {
     message: "Rota não encontrada."
   });
 });
+
+// Tratamento global de erros
+app.use(errorMiddleware);
 
 module.exports = app;

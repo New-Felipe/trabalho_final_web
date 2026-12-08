@@ -1,5 +1,17 @@
 require("dotenv").config();
 
+if (
+  process.env.NODE_ENV === "production" &&
+  (
+    !process.env.JWT_SECRET ||
+    process.env.JWT_SECRET.trim().length < 32 ||
+    process.env.JWT_SECRET === "chave_secreta_para_o_jwt"
+  )
+) {
+  console.error("JWT_SECRET deve ser configurada com uma chave segura em produção.");
+  process.exit(1);
+}
+
 const connectDatabase = require("./config/database");
 const app = require("./app");
 
