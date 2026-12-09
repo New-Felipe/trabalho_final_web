@@ -255,6 +255,20 @@ Substitua o texto ilustrativo pela chave realmente gerada. Não utilize o texto 
 
 ### 7.4 Iniciar o MongoDB
 
+**Verificação importante antes de iniciar o backend**
+
+Confirme que o arquivo `monte-seu-pc/backend/.env` foi salvo corretamente e que:
+
+- `JWT_SECRET` contém a chave aleatória gerada, e não está vazia.
+- `MONGO_URI` aponta para o MongoDB que será utilizado pela aplicação.
+- `MONGO_URI_TEST` aponta para um banco separado, exclusivo para testes.
+- `CLIENT_URL` corresponde à porta utilizada pelo frontend.
+
+O arquivo `.env.example` é apenas um modelo. As configurações reais devem ser preenchidas no `.env` da instalação local.
+
+Inicie o backend a partir da pasta `monte-seu-pc/backend`. Após modificar o `.env`, reinicie o servidor para carregar as novas configurações.
+
+Se o cadastro funcionar, mas o login apresentar erro de geração do JWT, verifique se `JWT_SECRET` está preenchida no `.env` correto.
 Ainda na pasta `monte-seu-pc/backend`, execute:
 
 ```powershell
