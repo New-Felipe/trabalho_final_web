@@ -124,11 +124,83 @@
     "descricao": "SSD NVMe PCIe 4.0 de 1 TB, com leitura de até 7250 MB/s e gravação de até 6900 MB/s. SKU WDS100T4X0E-00CJA0."
   },
   {
-  "id": 13,
-  "nome": "MSI MAG A650BN 650W",
-  "categoria": "Fontes de Alimentação",
-  "marca": "MSI",
-  "preco": 449.9,
-  "descricao": "Fonte ATX de 650 W com certificação 80 PLUS Bronze, PFC ativo, ventilador de 120 mm, dois conectores PCIe 6+2 pinos e proteções OCP, OVP, OPP, OTP e SCP."
+    "id": 13,
+    "nome": "MSI MAG A650BN 650W",
+    "categoria": "Fontes de Alimentação",
+    "marca": "MSI",
+    "preco": 449.9,
+    "descricao": "Fonte ATX de 650 W com certificação 80 PLUS Bronze, PFC ativo, ventilador de 120 mm, dois conectores PCIe 6+2 pinos e proteções OCP, OVP, OPP, OTP e SCP."
+  },
+  {
+    "id": 14,
+    "nome": "ASUS PRIME B760M-A D4",
+    "categoria": "Placas-mãe",
+    "marca": "ASUS",
+    "preco": 899.90,
+    "descricao": "Placa-mãe micro-ATX com chipset Intel B760, soquete LGA1700, quatro slots DDR4 e suporte a processadores Intel Core de 12ª, 13ª e 14ª gerações.",
+    "especificacoes": {
+        "soquete": "LGA1700",
+        "tiposMemoria": ["DDR4"]
+      }
+  },
+  {
+    "id": 15,
+    "nome": "SAPPHIRE PULSE Radeon RX 9060 XT OC 16GB",
+    "categoria": "Placas de Vídeo",
+    "marca": "SAPPHIRE",
+    "preco": 2499.90,
+    "descricao": "Placa de vídeo AMD Radeon RX 9060 XT com 16 GB GDDR6, arquitetura RDNA 4, interface PCIe 5.0 x16, consumo típico de 170 W e conector de alimentação de 8 pinos. SKU 11350-03-20G."
+  },
+  {
+    "id": 16,
+    "nome": "Samsung 870 EVO 1TB SATA",
+    "categoria": "Armazenamento",
+    "marca": "Samsung",
+    "preco": 599.90,
+    "descricao": "SSD SATA III de 1 TB, formato 2,5 polegadas, com leitura sequencial de até 560 MB/s e gravação de até 530 MB/s. SKU MZ-77E1T0B/AM."
+  },
+  {
+    "id": 17,
+    "nome": "Kingston FURY Beast 32GB (2x16GB) DDR5 6000MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Kingston",
+    "preco": 999.90,
+    "descricao": "Kit de memória DDR5 de 32 GB (2x16 GB), 6000 MT/s, CL36, com suporte a AMD EXPO e Intel XMP 3.0. SKU KF560C36BBE2K2-32.",
+    "especificacoes": {
+      "tipoMemoria": "DDR5",
+      "capacidadeGB": 32
+    }
+  },
+  {
+    "id": 18,
+    "nome": "MSI MAG A750GL PCIE5 750W",
+    "categoria": "Fontes de Alimentação",
+    "marca": "MSI",
+    "preco": 749.90,
+    "descricao": "Fonte ATX de 750 W com certificação 80 PLUS Gold, cabeamento totalmente modular, PFC ativo, ventilador de 120 mm, três conectores PCIe 6+2 pinos e um conector PCIe de 16 pinos com suporte a até 450 W."
+  },
+  {
+    "id": 19,
+    "nome": "AMD Ryzen 7 5700X",
+    "categoria": "Processadores",
+    "marca": "AMD",
+    "preco": 1099.90,
+    "descricao": "Processador AMD Ryzen 7 5700X com 8 núcleos e 16 threads, arquitetura Zen 3, soquete AM4, suporte a DDR4-3200, clock de até 4,6 GHz, TDP de 65 W e sem gráficos integrados. Cooler não incluído.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 20,
+    "nome": "ASUS PRIME B760M-A DDR5",
+    "categoria": "Placas-mãe",
+    "marca": "ASUS",
+    "preco": 999.90,
+    "descricao": "Placa-mãe micro-ATX com chipset Intel B760, soquete LGA1700, quatro slots DDR5, dois slots M.2 PCIe 4.0 e quatro portas SATA. Suporte ao Intel Core i5-14400F a partir da BIOS 1205.",
+    "especificacoes": {
+      "soquete": "LGA1700",
+      "tiposMemoria": ["DDR5"]
+    }
   }
 ]
