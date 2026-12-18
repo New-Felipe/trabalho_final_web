@@ -5,7 +5,11 @@
     "categoria": "Processadores",
     "marca": "AMD",
     "preco": 1299.90,
-    "descricao": "Processador de 6 núcleos e 12 threads, soquete AM5."
+    "descricao": "Processador de 6 núcleos e 12 threads, soquete AM5.",
+    "especificacoes": {
+      "soquete": "AM5",
+      "tiposMemoria": ["DDR5"]
+    }
   },
   {
     "id": 2,
@@ -13,7 +17,11 @@
     "categoria": "Processadores",
     "marca": "Intel",
     "preco": 1199.90,
-    "descricao": "Processador de 10 núcleos e 16 threads, soquete LGA1700."
+    "descricao": "Processador de 10 núcleos e 16 threads, soquete LGA1700.",
+    "especificacoes": {
+      "soquete": "LGA1700",
+      "tiposMemoria": ["DDR4", "DDR5"]
+    }
   },
   {
     "id": 3,
@@ -21,7 +29,11 @@
     "categoria": "Placas-mãe",
     "marca": "ASUS",
     "preco": 1099.90,
-    "descricao": "Placa-mãe para processadores AMD AM5, com suporte a DDR5."
+    "descricao": "Placa-mãe para processadores AMD AM5, com suporte a DDR5.",
+    "especificacoes": {
+      "soquete": "AM5",
+      "tiposMemoria": ["DDR5"]
+    }
   },
   {
     "id": 4,
@@ -37,7 +49,11 @@
     "categoria": "Memória RAM",
     "marca": "Kingston",
     "preco": 399.90,
-    "descricao": "Módulo de memória RAM DDR5 com capacidade de 16 GB."
+    "descricao": "Módulo de memória RAM DDR5 com capacidade de 16 GB.",
+    "especificacoes": {
+      "tipoMemoria": "DDR5",
+      "capacidadeGB": 16
+    }
   },
   {
     "id": 6,
@@ -54,5 +70,65 @@
     "marca": "Corsair",
     "preco": 429.90,
     "descricao": "Fonte de alimentação ATX com potência nominal de 650 W."
+  },
+  {
+    "id": 8,
+    "nome": "AMD Ryzen 5 5600GT",
+    "categoria": "Processadores",
+    "marca": "AMD",
+    "preco": 899.00,
+    "descricao": "Processador de 6 núcleos e 12 threads, soquete AM4, com gráficos Radeon integrados.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 9,
+    "nome": "ASUS PRIME B550M-A",
+    "categoria": "Placas-mãe",
+    "marca": "ASUS",
+    "preco": 799.90,
+    "descricao": "Placa-mãe micro-ATX com chipset AMD B550, soquete AM4 e suporte a memória DDR4.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 10,
+    "nome": "Kingston FURY Beast 16GB DDR4 3200MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Kingston",
+    "preco": 299.90,
+    "descricao": "Módulo de memória DDR4 de 16 GB, 3200 MT/s, CL16. SKU KF432C16BB/16.",
+    "especificacoes": {
+      "tipoMemoria": "DDR4",
+      "capacidadeGB": 16
+    }
+  },
+  {
+    "id": 11,
+    "nome": "SAPPHIRE PULSE Radeon RX 7600 8GB",
+    "categoria": "Placas de Vídeo",
+    "marca": "SAPPHIRE",
+    "preco": 1799.90,
+    "descricao": "Placa de vídeo AMD Radeon RX 7600 com 8 GB GDDR6, arquitetura RDNA 3 e interface de 128 bits. SKU 11324-01-20G."
+  },
+  {
+    "id": 12,
+    "nome": "WD_BLACK SN7100 1TB NVMe",
+    "categoria": "Armazenamento",
+    "marca": "WD_BLACK",
+    "preco": 649.90,
+    "descricao": "SSD NVMe PCIe 4.0 de 1 TB, com leitura de até 7250 MB/s e gravação de até 6900 MB/s. SKU WDS100T4X0E-00CJA0."
+  },
+  {
+  "id": 13,
+  "nome": "MSI MAG A650BN 650W",
+  "categoria": "Fontes de Alimentação",
+  "marca": "MSI",
+  "preco": 449.9,
+  "descricao": "Fonte ATX de 650 W com certificação 80 PLUS Bronze, PFC ativo, ventilador de 120 mm, dois conectores PCIe 6+2 pinos e proteções OCP, OVP, OPP, OTP e SCP."
   }
 ]
