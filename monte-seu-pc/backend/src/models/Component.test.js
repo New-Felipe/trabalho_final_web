@@ -38,15 +38,15 @@ describe('Modelo Component', () => {
     const componente = new Component({
       ...componenteValido,
       especificacoes: {
-        soquete: 'AM5',
-        tiposMemoria: ['DDR5']
+        soquete: 'AM4',
+        tiposMemoria: ['DDR4']
       }
     });
 
     await componente.validate();
 
-    assert.equal(componente.especificacoes?.soquete, 'AM5');
-    assert.deepEqual(componente.especificacoes?.tiposMemoria, ['DDR5']);
+    assert.equal(componente.especificacoes?.soquete, 'AM4');
+    assert.deepEqual(componente.especificacoes?.tiposMemoria, ['DDR4']);
   });
 
   it('deve rejeitar tipos de memória inválidos', async () => {
@@ -150,15 +150,15 @@ describe('Modelo Component', () => {
       categoria: 'Placas-mãe',
       marca: 'ASUS',
       especificacoes: {
-        soquete: 'AM4',
-        tiposMemoria: ['DDR4']
+        soquete: 'AM5',
+        tiposMemoria: ['DDR5']
       }
     });
 
     await componente.validate();
 
-    assert.equal(componente.especificacoes?.soquete, 'AM4');
-    assert.deepEqual(componente.especificacoes?.tiposMemoria, ['DDR4']);
+    assert.equal(componente.especificacoes?.soquete, 'AM5');
+    assert.deepEqual(componente.especificacoes?.tiposMemoria, ['DDR5']);
   });
 
   it('deve rejeitar soquetes vazios', async () => {
