@@ -11,25 +11,39 @@ const catalogoPath = path.resolve(
 );
 
 function criarOperacoesImportacao(componentes) {
-  return componentes.map((item) => ({
-    updateOne: {
-      filter: {
-        nome: item.nome,
-        marca: item.marca,
-        categoria: item.categoria,
-      },
-      update: {
-        $setOnInsert: {
+  return componentes.map((item) => {
+    const especificacoes = item.especificacoes ?? {};
+
+    const atualizacoesEspecificacoes = Object.fromEntries(
+      Object.entries(especificacoes).map(([campo, valor]) => [
+        `especificacoes.${campo}`,
+        valor,
+      ])
+    );
+
+    return {
+      updateOne: {
+        filter: {
           nome: item.nome,
-          categoria: item.categoria,
           marca: item.marca,
-          preco: item.preco,
-          descricao: item.descricao,
+          categoria: item.categoria,
         },
+        update: {
+          $setOnInsert: {
+            nome: item.nome,
+            categoria: item.categoria,
+            marca: item.marca,
+            preco: item.preco,
+            descricao: item.descricao,
+          },
+          ...(Object.keys(atualizacoesEspecificacoes).length > 0 && {
+            $set: atualizacoesEspecificacoes,
+          }),
+        },
+        upsert: true,
       },
-      upsert: true,
-    },
-  }));
+    };
+  });
 }
 
 async function main() {
@@ -50,6 +64,7 @@ async function main() {
             marca: item.marca,
             preco: item.preco,
             descricao: item.descricao,
+            especificacoes: item.especificacoes,
         });
 
         await componente.validate();

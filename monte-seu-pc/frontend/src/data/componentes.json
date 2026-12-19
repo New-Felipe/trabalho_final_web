@@ -5,7 +5,11 @@
     "categoria": "Processadores",
     "marca": "AMD",
     "preco": 1299.90,
-    "descricao": "Processador de 6 núcleos e 12 threads, soquete AM5."
+    "descricao": "Processador de 6 núcleos e 12 threads, soquete AM5.",
+    "especificacoes": {
+      "soquete": "AM5",
+      "tiposMemoria": ["DDR5"]
+    }
   },
   {
     "id": 2,
@@ -13,7 +17,11 @@
     "categoria": "Processadores",
     "marca": "Intel",
     "preco": 1199.90,
-    "descricao": "Processador de 10 núcleos e 16 threads, soquete LGA1700."
+    "descricao": "Processador de 10 núcleos e 16 threads, soquete LGA1700.",
+    "especificacoes": {
+      "soquete": "LGA1700",
+      "tiposMemoria": ["DDR4", "DDR5"]
+    }
   },
   {
     "id": 3,
@@ -21,7 +29,11 @@
     "categoria": "Placas-mãe",
     "marca": "ASUS",
     "preco": 1099.90,
-    "descricao": "Placa-mãe para processadores AMD AM5, com suporte a DDR5."
+    "descricao": "Placa-mãe para processadores AMD AM5, com suporte a DDR5.",
+    "especificacoes": {
+      "soquete": "AM5",
+      "tiposMemoria": ["DDR5"]
+    }
   },
   {
     "id": 4,
@@ -37,7 +49,11 @@
     "categoria": "Memória RAM",
     "marca": "Kingston",
     "preco": 399.90,
-    "descricao": "Módulo de memória RAM DDR5 com capacidade de 16 GB."
+    "descricao": "Módulo de memória RAM DDR5 com capacidade de 16 GB.",
+    "especificacoes": {
+      "tipoMemoria": "DDR5",
+      "capacidadeGB": 16
+    }
   },
   {
     "id": 6,
@@ -54,5 +70,233 @@
     "marca": "Corsair",
     "preco": 429.90,
     "descricao": "Fonte de alimentação ATX com potência nominal de 650 W."
+  },
+  {
+    "id": 8,
+    "nome": "AMD Ryzen 5 5600GT",
+    "categoria": "Processadores",
+    "marca": "AMD",
+    "preco": 899.00,
+    "descricao": "Processador de 6 núcleos e 12 threads, soquete AM4, com gráficos Radeon integrados.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 9,
+    "nome": "ASUS PRIME B550M-A",
+    "categoria": "Placas-mãe",
+    "marca": "ASUS",
+    "preco": 799.90,
+    "descricao": "Placa-mãe micro-ATX com chipset AMD B550, soquete AM4 e suporte a memória DDR4.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 10,
+    "nome": "Kingston FURY Beast 16GB DDR4 3200MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Kingston",
+    "preco": 299.90,
+    "descricao": "Módulo de memória DDR4 de 16 GB, 3200 MT/s, CL16. SKU KF432C16BB/16.",
+    "especificacoes": {
+      "tipoMemoria": "DDR4",
+      "capacidadeGB": 16
+    }
+  },
+  {
+    "id": 11,
+    "nome": "SAPPHIRE PULSE Radeon RX 7600 8GB",
+    "categoria": "Placas de Vídeo",
+    "marca": "SAPPHIRE",
+    "preco": 1799.90,
+    "descricao": "Placa de vídeo AMD Radeon RX 7600 com 8 GB GDDR6, arquitetura RDNA 3 e interface de 128 bits. SKU 11324-01-20G."
+  },
+  {
+    "id": 12,
+    "nome": "WD_BLACK SN7100 1TB NVMe",
+    "categoria": "Armazenamento",
+    "marca": "WD_BLACK",
+    "preco": 649.90,
+    "descricao": "SSD NVMe PCIe 4.0 de 1 TB, com leitura de até 7250 MB/s e gravação de até 6900 MB/s. SKU WDS100T4X0E-00CJA0."
+  },
+  {
+    "id": 13,
+    "nome": "MSI MAG A650BN 650W",
+    "categoria": "Fontes de Alimentação",
+    "marca": "MSI",
+    "preco": 449.9,
+    "descricao": "Fonte ATX de 650 W com certificação 80 PLUS Bronze, PFC ativo, ventilador de 120 mm, dois conectores PCIe 6+2 pinos e proteções OCP, OVP, OPP, OTP e SCP."
+  },
+  {
+    "id": 14,
+    "nome": "ASUS PRIME B760M-A D4",
+    "categoria": "Placas-mãe",
+    "marca": "ASUS",
+    "preco": 899.90,
+    "descricao": "Placa-mãe micro-ATX com chipset Intel B760, soquete LGA1700, quatro slots DDR4 e suporte a processadores Intel Core de 12ª, 13ª e 14ª gerações.",
+    "especificacoes": {
+        "soquete": "LGA1700",
+        "tiposMemoria": ["DDR4"]
+      }
+  },
+  {
+    "id": 15,
+    "nome": "SAPPHIRE PULSE Radeon RX 9060 XT OC 16GB",
+    "categoria": "Placas de Vídeo",
+    "marca": "SAPPHIRE",
+    "preco": 2499.90,
+    "descricao": "Placa de vídeo AMD Radeon RX 9060 XT com 16 GB GDDR6, arquitetura RDNA 4, interface PCIe 5.0 x16, consumo típico de 170 W e conector de alimentação de 8 pinos. SKU 11350-03-20G."
+  },
+  {
+    "id": 16,
+    "nome": "Samsung 870 EVO 1TB SATA",
+    "categoria": "Armazenamento",
+    "marca": "Samsung",
+    "preco": 599.90,
+    "descricao": "SSD SATA III de 1 TB, formato 2,5 polegadas, com leitura sequencial de até 560 MB/s e gravação de até 530 MB/s. SKU MZ-77E1T0B/AM."
+  },
+  {
+    "id": 17,
+    "nome": "Kingston FURY Beast 32GB (2x16GB) DDR5 6000MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Kingston",
+    "preco": 999.90,
+    "descricao": "Kit de memória DDR5 de 32 GB (2x16 GB), 6000 MT/s, CL36, com suporte a AMD EXPO e Intel XMP 3.0. SKU KF560C36BBE2K2-32.",
+    "especificacoes": {
+      "tipoMemoria": "DDR5",
+      "capacidadeGB": 32
+    }
+  },
+  {
+    "id": 18,
+    "nome": "MSI MAG A750GL PCIE5 750W",
+    "categoria": "Fontes de Alimentação",
+    "marca": "MSI",
+    "preco": 749.90,
+    "descricao": "Fonte ATX de 750 W com certificação 80 PLUS Gold, cabeamento totalmente modular, PFC ativo, ventilador de 120 mm, três conectores PCIe 6+2 pinos e um conector PCIe de 16 pinos com suporte a até 450 W."
+  },
+  {
+    "id": 19,
+    "nome": "AMD Ryzen 7 5700X",
+    "categoria": "Processadores",
+    "marca": "AMD",
+    "preco": 1099.90,
+    "descricao": "Processador AMD Ryzen 7 5700X com 8 núcleos e 16 threads, arquitetura Zen 3, soquete AM4, suporte a DDR4-3200, clock de até 4,6 GHz, TDP de 65 W e sem gráficos integrados. Cooler não incluído.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 20,
+    "nome": "ASUS PRIME B760M-A DDR5",
+    "categoria": "Placas-mãe",
+    "marca": "ASUS",
+    "preco": 999.90,
+    "descricao": "Placa-mãe micro-ATX com chipset Intel B760, soquete LGA1700, quatro slots DDR5, dois slots M.2 PCIe 4.0 e quatro portas SATA. Suporte ao Intel Core i5-14400F a partir da BIOS 1205.",
+    "especificacoes": {
+      "soquete": "LGA1700",
+      "tiposMemoria": ["DDR5"]
+    }
+  },
+  {
+    "id": 21,
+    "nome": "ASUS Dual GeForce RTX 5060 OC 8GB",
+    "categoria": "Placas de Vídeo",
+    "marca": "ASUS",
+    "preco": 2999.90,
+    "descricao": "Placa de vídeo NVIDIA GeForce RTX 5060 com 8 GB GDDR7, 3840 núcleos CUDA, interface PCI Express 5.0, sistema de refrigeração com duas ventoinhas e um conector de alimentação de 8 pinos. Modelo DUAL-RTX5060-O8G."
+  },
+  {
+    "id": 22,
+    "nome": "Corsair VENGEANCE LPX 32GB (2x16GB) DDR4 3200MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Corsair",
+    "preco": 699.90,
+    "descricao": "Kit de memória DDR4 de 32 GB (2x16 GB), 3200 MT/s, CL16, com suporte a Intel XMP 2.0, tensão de 1,35 V no perfil testado e dissipador de calor de alumínio. SKU CMK32GX4M2E3200C16.",
+    "especificacoes": {
+      "tipoMemoria": "DDR4",
+      "capacidadeGB": 32
+    }
+  },
+  {
+    "id": 23,
+    "nome": "Samsung 990 PRO 2TB NVMe",
+    "categoria": "Armazenamento",
+    "marca": "Samsung",
+    "preco": 1399.90,
+    "descricao": "SSD NVMe PCIe 4.0 x4 de 2 TB, formato M.2 2280, com leitura sequencial de até 7450 MB/s e gravação de até 6900 MB/s. Versão sem dissipador de calor. SKU MZ-V9P2T0BW."
+  },
+  {
+    "id": 24,
+    "nome": "Corsair RM850e 850W (2025)",
+    "categoria": "Fontes de Alimentação",
+    "marca": "Corsair",
+    "preco": 899.90,
+    "descricao": "Fonte ATX de 850 W, certificação Cybenetics Gold, padrão ATX 3.1, compatibilidade PCIe 5.1, cabeamento totalmente modular e cabo nativo 12V-2x6 de 600 W para placas de vídeo. SKU CP-9020296-BR."
+  },
+  {
+    "id": 25,
+    "nome": "Intel Core i5-12400",
+    "categoria": "Processadores",
+    "marca": "Intel",
+    "preco": 999.90,
+    "descricao": "Processador Intel Core i5-12400 de 12ª geração, com 6 núcleos e 12 threads, soquete LGA1700, suporte a memórias DDR4-3200 e DDR5-4800, frequência turbo de até 4,4 GHz, potência básica de 65 W e gráficos integrados Intel UHD Graphics 730.",
+    "especificacoes": {
+      "soquete": "LGA1700",
+      "tiposMemoria": ["DDR4", "DDR5"]
+    }
+  },
+  {
+    "id": 26,
+    "nome": "MSI B550M PRO-VDH WIFI",
+    "categoria": "Placas-mãe",
+    "marca": "MSI",
+    "preco": 749.90,
+    "descricao": "Placa-mãe micro-ATX com chipset AMD B550, soquete AM4, quatro slots DDR4, dois slots M.2, quatro portas SATA III, Wi-Fi 5 integrado e Bluetooth 4.2. Compatibilidade com processadores Ryzen 5000 sujeita à versão da BIOS.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 27,
+    "nome": "MSI GeForce RTX 3050 LP 6G OC",
+    "categoria": "Placas de Vídeo",
+    "marca": "MSI",
+    "preco": 1499.90,
+    "descricao": "Placa de vídeo NVIDIA GeForce RTX 3050 com 6 GB GDDR6, 2304 núcleos CUDA, interface PCIe 4.0 x16 operando em x8, consumo de 70 W, formato Low Profile e sistema de refrigeração com duas ventoinhas. Modelo G3050LP6C."
+  },
+  {
+    "id": 28,
+    "nome": "Kingston FURY Beast 64GB (2x32GB) DDR5 5600MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Kingston",
+    "preco": 1599.90,
+    "descricao": "Kit de memória DDR5 de 64 GB (2x32 GB), velocidade de 5600 MT/s, latência CL40, suporte a Intel XMP 3.0 e tensão de 1,25 V no perfil de desempenho. SKU KF556C40BBK2-64.",
+    "especificacoes": {
+      "tipoMemoria": "DDR5",
+      "capacidadeGB": 64
+    }
+  },
+  {
+    "id": 29,
+    "nome": "Kingston A400 480GB SATA",
+    "categoria": "Armazenamento",
+    "marca": "Kingston",
+    "preco": 299.90,
+    "descricao": "SSD SATA III de 480 GB, formato 2,5 polegadas, com leitura sequencial de até 500 MB/s e gravação sequencial de até 450 MB/s. Modelo SA400S37/480G."
+  },
+  {
+    "id": 30,
+    "nome": "MSI MAG A550BN 550W",
+    "categoria": "Fontes de Alimentação",
+    "marca": "MSI",
+    "preco": 349.90,
+    "descricao": "Fonte ATX de 550 W com certificação 80 PLUS Bronze, PFC ativo, ventilador de 120 mm, cabeamento não modular, dois conectores PCIe 6+2 pinos e proteções OCP, OVP, OPP, OTP e SCP."
   }
 ]
