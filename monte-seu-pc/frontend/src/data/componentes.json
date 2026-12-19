@@ -202,5 +202,101 @@
       "soquete": "LGA1700",
       "tiposMemoria": ["DDR5"]
     }
+  },
+  {
+    "id": 21,
+    "nome": "ASUS Dual GeForce RTX 5060 OC 8GB",
+    "categoria": "Placas de Vídeo",
+    "marca": "ASUS",
+    "preco": 2999.90,
+    "descricao": "Placa de vídeo NVIDIA GeForce RTX 5060 com 8 GB GDDR7, 3840 núcleos CUDA, interface PCI Express 5.0, sistema de refrigeração com duas ventoinhas e um conector de alimentação de 8 pinos. Modelo DUAL-RTX5060-O8G."
+  },
+  {
+    "id": 22,
+    "nome": "Corsair VENGEANCE LPX 32GB (2x16GB) DDR4 3200MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Corsair",
+    "preco": 699.90,
+    "descricao": "Kit de memória DDR4 de 32 GB (2x16 GB), 3200 MT/s, CL16, com suporte a Intel XMP 2.0, tensão de 1,35 V no perfil testado e dissipador de calor de alumínio. SKU CMK32GX4M2E3200C16.",
+    "especificacoes": {
+      "tipoMemoria": "DDR4",
+      "capacidadeGB": 32
+    }
+  },
+  {
+    "id": 23,
+    "nome": "Samsung 990 PRO 2TB NVMe",
+    "categoria": "Armazenamento",
+    "marca": "Samsung",
+    "preco": 1399.90,
+    "descricao": "SSD NVMe PCIe 4.0 x4 de 2 TB, formato M.2 2280, com leitura sequencial de até 7450 MB/s e gravação de até 6900 MB/s. Versão sem dissipador de calor. SKU MZ-V9P2T0BW."
+  },
+  {
+    "id": 24,
+    "nome": "Corsair RM850e 850W (2025)",
+    "categoria": "Fontes de Alimentação",
+    "marca": "Corsair",
+    "preco": 899.90,
+    "descricao": "Fonte ATX de 850 W, certificação Cybenetics Gold, padrão ATX 3.1, compatibilidade PCIe 5.1, cabeamento totalmente modular e cabo nativo 12V-2x6 de 600 W para placas de vídeo. SKU CP-9020296-BR."
+  },
+  {
+    "id": 25,
+    "nome": "Intel Core i5-12400",
+    "categoria": "Processadores",
+    "marca": "Intel",
+    "preco": 999.90,
+    "descricao": "Processador Intel Core i5-12400 de 12ª geração, com 6 núcleos e 12 threads, soquete LGA1700, suporte a memórias DDR4-3200 e DDR5-4800, frequência turbo de até 4,4 GHz, potência básica de 65 W e gráficos integrados Intel UHD Graphics 730.",
+    "especificacoes": {
+      "soquete": "LGA1700",
+      "tiposMemoria": ["DDR4", "DDR5"]
+    }
+  },
+  {
+    "id": 26,
+    "nome": "MSI B550M PRO-VDH WIFI",
+    "categoria": "Placas-mãe",
+    "marca": "MSI",
+    "preco": 749.90,
+    "descricao": "Placa-mãe micro-ATX com chipset AMD B550, soquete AM4, quatro slots DDR4, dois slots M.2, quatro portas SATA III, Wi-Fi 5 integrado e Bluetooth 4.2. Compatibilidade com processadores Ryzen 5000 sujeita à versão da BIOS.",
+    "especificacoes": {
+      "soquete": "AM4",
+      "tiposMemoria": ["DDR4"]
+    }
+  },
+  {
+    "id": 27,
+    "nome": "MSI GeForce RTX 3050 LP 6G OC",
+    "categoria": "Placas de Vídeo",
+    "marca": "MSI",
+    "preco": 1499.90,
+    "descricao": "Placa de vídeo NVIDIA GeForce RTX 3050 com 6 GB GDDR6, 2304 núcleos CUDA, interface PCIe 4.0 x16 operando em x8, consumo de 70 W, formato Low Profile e sistema de refrigeração com duas ventoinhas. Modelo G3050LP6C."
+  },
+  {
+    "id": 28,
+    "nome": "Kingston FURY Beast 64GB (2x32GB) DDR5 5600MT/s",
+    "categoria": "Memória RAM",
+    "marca": "Kingston",
+    "preco": 1599.90,
+    "descricao": "Kit de memória DDR5 de 64 GB (2x32 GB), velocidade de 5600 MT/s, latência CL40, suporte a Intel XMP 3.0 e tensão de 1,25 V no perfil de desempenho. SKU KF556C40BBK2-64.",
+    "especificacoes": {
+      "tipoMemoria": "DDR5",
+      "capacidadeGB": 64
+    }
+  },
+  {
+    "id": 29,
+    "nome": "Kingston A400 480GB SATA",
+    "categoria": "Armazenamento",
+    "marca": "Kingston",
+    "preco": 299.90,
+    "descricao": "SSD SATA III de 480 GB, formato 2,5 polegadas, com leitura sequencial de até 500 MB/s e gravação sequencial de até 450 MB/s. Modelo SA400S37/480G."
+  },
+  {
+    "id": 30,
+    "nome": "MSI MAG A550BN 550W",
+    "categoria": "Fontes de Alimentação",
+    "marca": "MSI",
+    "preco": 349.90,
+    "descricao": "Fonte ATX de 550 W com certificação 80 PLUS Bronze, PFC ativo, ventilador de 120 mm, cabeamento não modular, dois conectores PCIe 6+2 pinos e proteções OCP, OVP, OPP, OTP e SCP."
   }
 ]
