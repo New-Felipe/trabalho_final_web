@@ -78,6 +78,20 @@ describe("Serviço de compatibilidade", () => {
     assert.match(resultado.regras[2].motivo, /DDR5/);
   });
 
+  it("deve identificar incompatibilidade entre processador e RAM mesmo quando o soquete da placa-mãe corresponde", () => {
+    const componentes = criarComponentes();
+
+    componentes.processador.especificacoes.tiposMemoria = ["DDR4"];
+
+    const resultado = avaliarCompatibilidade(componentes);
+
+    assert.equal(resultado.status, STATUS.INCOMPATIVEL);
+    assert.equal(resultado.regras[0].status, STATUS.COMPATIVEL);
+    assert.equal(resultado.regras[1].status, STATUS.COMPATIVEL);
+    assert.equal(resultado.regras[2].status, STATUS.INCOMPATIVEL);
+    assert.match(resultado.regras[2].motivo, /DDR5/);
+  });
+
   it("deve aceitar processador que suporta DDR4 e DDR5 quando os demais componentes correspondem", () => {
     const componentes = criarComponentes();
 
