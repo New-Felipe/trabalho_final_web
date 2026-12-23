@@ -24,9 +24,9 @@ const compatibilidadeController = async (req, res) => {
     }
 
     const categoriasEsperadas = [
-      [processador, "Processadores", "processadorId"],
-      [placaMae, "Placas-mãe", "placaMaeId"],
-      [memoriaRAM, "Memória RAM", "memoriaRAMId"]
+      [processador, "Processadores"],
+      [placaMae, "Placas-mãe"],
+      [memoriaRAM, "Memória RAM"]
     ];
 
     const componenteInvalido = categoriasEsperadas.find(
