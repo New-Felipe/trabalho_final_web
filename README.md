@@ -36,7 +36,7 @@ A aplicação integra frontend React, API REST em Node.js/Express e banco MongoD
 - Filtros por categoria.
 - Exibição de nome, marca, descrição e preço.
 - Valores formatados em reais (BRL).
-- Catálogo inicial com sete componentes demonstrativos.
+- Catálogo ampliado com 30 componentes distribuídos em seis categorias.
 - Script de importação de componentes para o banco.
 
 Categorias disponíveis:
@@ -81,7 +81,7 @@ Os dados temporários são removidos após o salvamento bem-sucedido.
 
 Algumas ideias fazem parte da evolução planejada do projeto, mas não devem ser confundidas com funcionalidades disponíveis nesta entrega:
 
-- Verificação automática de compatibilidade técnica entre todas as peças.
+- Verificação completa de compatibilidade técnica entre todas as peças. O backend já possui verificações iniciais de soquete e padrões de memória RAM, mas a integração com os alertas do frontend ainda está planejada.
 - Detecção automática de gargalos de desempenho.
 - Comparação de preços em lojas externas.
 - Alertas de alteração de preços.
@@ -425,6 +425,15 @@ A API utiliza o endereço-base:
 | Método | Endpoint | Descrição |
 |---|---|---|
 | GET | `/components` | Listar componentes cadastrados |
+| POST | `/components/compatibilidade` | Verificar compatibilidade entre processador, placa-mãe e memória RAM |
+
+O motor de compatibilidade retorna os estados `COMPATIVEL`,
+`INCOMPATIVEL` e `NAO_VERIFICADO`, considerando exclusivamente
+as regras técnicas implementadas.
+
+Para consultar as regras, os exemplos de requisição e resposta
+e as limitações atuais, veja
+[Motor de compatibilidade](monte-seu-pc/docs/compatibilidade.md).
 
 ### Montagens
 
