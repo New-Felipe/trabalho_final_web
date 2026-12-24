@@ -47,7 +47,9 @@ Utiliza `tipoMemoria` e `capacidadeGB`.
 
 O modelo ainda não exige atributos específicos conforme a categoria do componente.
 
-O sistema também não realiza verificações automáticas de compatibilidade nesta etapa.
+O sistema possui um motor de compatibilidade que verifica soquetes entre processadores e placas-mãe, além dos padrões de memória RAM suportados. Essas verificações não garantem compatibilidade integral do computador.
+
+Para conhecer as regras, os estados de resultado e as limitações do motor, consulte [Motor de compatibilidade](compatibilidade.md).
 
 As especificações devem ser verificadas em fontes oficiais dos fabricantes antes de serem atribuídas a produtos reais.
 
@@ -55,4 +57,4 @@ Informações ausentes não devem ser interpretadas como garantia de compatibili
 
 ## Evolução futura
 
-As próximas implementações poderão ampliar os atributos técnicos, acrescentar validações específicas por categoria e desenvolver o motor de compatibilidade.
+As próximas implementações poderão ampliar os atributos técnicos, acrescentar validações específicas por categoria e expandir o motor de compatibilidade para incluir verificações de BIOS, capacidade de memória, dimensões físicas e alimentação elétrica.
