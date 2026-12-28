@@ -313,6 +313,29 @@ Ele valida os componentes e importa os dados para o MongoDB.
 
 O processo de importação utiliza operações de atualização com inserção quando necessário, evitando duplicar os registros demonstrativos que já existam com a mesma identificação de nome, marca e categoria.
 
+### Integridade e unicidade do catálogo
+
+O MongoDB utiliza um índice único composto pelos campos
+`nome`, `marca` e `categoria`, impedindo o cadastro de componentes
+com a mesma identificação.
+
+O importador também oferece:
+
+- Normalização de espaços nos campos `nome` e `marca`.
+- Comparação sem diferenciar letras maiúsculas e minúsculas.
+- Preservação dos componentes já cadastrados.
+- Tratamento de conflitos de unicidade (`E11000`), com tentativas limitadas.
+- Proteção contra duplicações em operações concorrentes.
+
+**Importante:** antes de criar o índice em bancos existentes, é
+necessário verificar possíveis duplicações. A definição do índice
+no Mongoose, isoladamente, não garante que ele já esteja criado
+no MongoDB.
+
+Para conhecer as regras, os testes e as limitações dessa
+implementação, consulte a
+[documentação de unicidade dos componentes](monte-seu-pc/docs/unicidade-componentes.md).
+
 ### 7.6 Iniciar o backend
 
 Ainda na pasta `backend`, execute:
