@@ -1,11 +1,19 @@
 const mongoose = require('mongoose');
 
+
+function normalizarEspacos(valor) {
+  return typeof valor === 'string'
+    ? valor.trim().replace(/\s+/g, ' ')
+    : valor;
+}
+
 const componentSchema = new mongoose.Schema(
   {
     nome: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      set: normalizarEspacos
     },
 
     categoria: {
@@ -24,7 +32,8 @@ const componentSchema = new mongoose.Schema(
     marca: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      set: normalizarEspacos
     },
 
     preco: {
@@ -84,6 +93,15 @@ const componentSchema = new mongoose.Schema(
   },
   {
     timestamps: true
+  }
+);
+
+componentSchema.index(
+  { nome: 1, marca: 1, categoria: 1 },
+  {
+    unique: true,
+    name: 'uniq_component_nome_marca_categoria',
+    collation: { locale: 'pt', strength: 2 }
   }
 );
 

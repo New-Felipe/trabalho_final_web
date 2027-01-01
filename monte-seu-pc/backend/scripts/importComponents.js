@@ -5,6 +5,12 @@ const Component = require("../src/models/Component");
 const mongoose = require("mongoose");
 const connectDatabase = require("../src/config/database");
 
+function normalizarEspacos(valor) {
+  return typeof valor === "string"
+    ? valor.trim().replace(/\s+/g, " ")
+    : valor;
+}
+
 const catalogoPath = path.resolve(
   __dirname,
   "../../frontend/src/data/componentes.json"
@@ -13,6 +19,8 @@ const catalogoPath = path.resolve(
 function criarOperacoesImportacao(componentes) {
   return componentes.map((item) => {
     const especificacoes = item.especificacoes ?? {};
+    const nomeNormalizado = normalizarEspacos(item.nome);
+    const marcaNormalizada = normalizarEspacos(item.marca);
 
     const atualizacoesEspecificacoes = Object.fromEntries(
       Object.entries(especificacoes).map(([campo, valor]) => [
@@ -24,15 +32,15 @@ function criarOperacoesImportacao(componentes) {
     return {
       updateOne: {
         filter: {
-          nome: item.nome,
-          marca: item.marca,
+          nome: nomeNormalizado,
+          marca: marcaNormalizada,
           categoria: item.categoria,
         },
         update: {
           $setOnInsert: {
-            nome: item.nome,
+            nome: nomeNormalizado,
             categoria: item.categoria,
-            marca: item.marca,
+            marca: marcaNormalizada,
             preco: item.preco,
             descricao: item.descricao,
           },
@@ -41,9 +49,49 @@ function criarOperacoesImportacao(componentes) {
           }),
         },
         upsert: true,
+        collation: { locale: 'pt', strength: 2 },
       },
     };
   });
+}
+
+async function executarImportacaoComRetry(
+  operacoes,
+  executarBulkWrite = (ops) => Component.bulkWrite(ops)
+) {
+  const limiteTentativas = 3;
+  let inseridosParciais = 0;
+
+  for (let tentativa = 1; tentativa <= limiteTentativas; tentativa++) {
+    try {
+      const resultado = await executarBulkWrite(operacoes);
+
+      const totalInseridos = inseridosParciais + resultado.upsertedCount;
+
+      return {
+        ...resultado,
+        upsertedCount: totalInseridos,
+        matchedCount: operacoes.length - totalInseridos,
+      };
+    } catch (error) {
+      const erros = error.writeErrors;
+
+      const erroUnicidade =
+        Array.isArray(erros) && erros.length > 0
+          ? erros.every((item) => (item.code ?? item.err?.code) === 11000)
+          : error.code === 11000;
+
+      if (!erroUnicidade || tentativa === limiteTentativas) {
+        throw error;
+      }
+
+      inseridosParciais += error.result?.upsertedCount ?? 0;
+
+      console.warn(
+        `Conflito de unicidade (E11000). Repetindo importação: tentativa ${tentativa + 1}/${limiteTentativas}.`
+      );
+    }
+  }
 }
 
 async function main() {
@@ -81,7 +129,7 @@ async function main() {
 
     const operacoes = criarOperacoesImportacao(componentes);
 
-    const resultado = await Component.bulkWrite(operacoes);
+    const resultado = await executarImportacaoComRetry(operacoes);
 
     console.log(`Componentes importados: ${resultado.upsertedCount}.`);
     console.log(`Componentes existentes preservados: ${resultado.matchedCount}.`);
@@ -100,4 +148,7 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { criarOperacoesImportacao };
+module.exports = {
+  criarOperacoesImportacao,
+  executarImportacaoComRetry,
+};
